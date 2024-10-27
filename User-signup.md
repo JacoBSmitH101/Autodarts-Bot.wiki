@@ -32,7 +32,7 @@ When typing in the `tournament` field, active tournaments from the database will
 ## Requirements
 
 This command uses:
-- **SQLite database**: The `Tournaments` table must contain an `open` status for each active tournament.
+- **SQLite database**: The `Tournaments` table must contain a `pending` status for each active tournament.
 - **Discord bot permissions**: Ensure the bot has permission to access slash commands and autocomplete interactions.
 
 ## Error Handling
