@@ -27,7 +27,7 @@ Below is a list of currently documented commands with links to detailed informat
 
 These guides provide step-by-step instructions for setting up and using the bot’s features.
 
-1. **[Process for Creating a New Tournament](./Process_for_Creating_New_Tournament.md)**  
+1. **[Process for Creating a New Tournament](./Creating-a-new-tournament)**  
    - Guide on creating a tournament on Challonge, adding it to the bot's database, and signing up participants.
 
 ---
