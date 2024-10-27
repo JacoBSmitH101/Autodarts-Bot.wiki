@@ -9,7 +9,7 @@ Welcome to the Autodarts Bot Wiki! This wiki provides documentation for setting 
 
 Below is a list of currently documented commands with links to detailed information:
 
-1. **[Sign-Up Command](./Sign_Up_Command_Documentation.md)**  
+1. **[Sign-Up Command](./User-signup)**  
    - Allows users to sign up for an ongoing tournament with options to provide Autodart and Challonge usernames.
 
 2. **[Add Tournament Command](./Add-Tournament-Command)**  
@@ -18,7 +18,7 @@ Below is a list of currently documented commands with links to detailed informat
 3. **[Remove Tournament Command](./Remove_Tournament_Command_Documentation.md)**  
    - Removes a tournament from the bot’s database with a confirmation button for safety.
 
-4. **[List Tournaments Command](./List_Tournaments_Command_Documentation.md)**  
+4. **[List Tournaments Command](./List-Tournaments-Command)**  
    - Displays a list of all tournaments in the bot’s database in a user-friendly embedded format on Discord.
 
 ---
