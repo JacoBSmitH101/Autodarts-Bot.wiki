@@ -70,27 +70,9 @@ The `Matches` table stores match details, linking to specific tournaments and pa
 
 ---
 
-## 5. Stats Table (Optional)
-
-If tracking historical stats for users across tournaments, the `Stats` table allows for flexible storage.
-
-| Column            | Type       | Description                                        |
-|-------------------|------------|----------------------------------------------------|
-| `stat_id`         | INT        | Primary key, unique stat ID                        |
-| `user_id`         | BIGINT     | Foreign key to `Users.user_id`                     |
-| `tournament_id`   | INT        | Foreign key to `Tournaments.tournament_id`         |
-| `matches_played`  | INT        | Total matches played in the tournament             |
-| `matches_won`     | INT        | Total matches won in the tournament                |
-| `score`           | INT        | Total score points earned                          |
-| `rank`            | INT        | Final rank in the tournament (if applicable)       |
-| `created_at`      | TIMESTAMP  | When this stat record was created                  |
-
----
-
 ### Relationships Summary
 
 - **Users ↔️ Tournaments**: Linked through the `Participants` table to track which users have entered which tournaments.
 - **Tournaments ↔️ Matches**: Each tournament has many matches. Matches link `player1` and `player2` to `Users`.
-- **Stats**: Optionally links users to their cumulative or tournament-specific stats.
 
 This structure provides a flexible, scalable way to track users, tournaments, and match data across multiple competitions.
