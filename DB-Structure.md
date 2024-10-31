@@ -17,6 +17,7 @@ The `Users` table stores information about each user, including identifiers for 
 | `challonge_id`   | INT        | Challonge participant ID (optional)         |
 | `created_at`     | TIMESTAMP  | When the user was added                     |
 | `updated_at`     | TIMESTAMP  | Last update timestamp                       |
+| `autodarts_id`   | VARCHAR    | Autodarts account ID                        |
 
 ---
 
