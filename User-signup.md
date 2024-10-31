@@ -1,92 +1,36 @@
 
-# Sign-Up Command Documentation
+# Autodarts Bot Tournament Sign-Up Guide
 
-The `/sign-up` command allows users to sign up for an ongoing tournament, linking their autodarts and (optionally) Challonge usernames. This command includes an autocomplete feature for selecting an active tournament from the database.
+This guide provides an overview of the tournament sign-up process in the Autodarts bot, which allows users to register for tournaments on Challonge, retrieve their Autodarts profile data, and log relevant information in a local SQLite database. The process is handled through the `/sign-up` command.
 
-## Command Usage
+## Command Overview
 
-```markdown
-/sign-up
-```
-**Options**:
-- **`tournament`**: (Required) Select a tournament to sign up for. Available tournaments are fetched from the database and presented as autocomplete options.
-- **`autodart-username`**: (Required) Provide your Autodart username for linking.
-- **`challonge-username`**: (Optional) Provide your Challonge username if you want to connect your account.
+The `/sign-up` command enables users to register for a tournament with the following options:
 
-## Example
+- **tournament**: The name of the tournament to join (required).
+- **autodart-profile-url**: URL to the user’s Autodart profile (required).
+- **test_user_id**: (Optional) An alternative user ID, useful for testing purposes.
 
-To sign up for a tournament, use:
-```markdown
-/sign-up tournament: [tournament name] autodart-username: [username] challonge-username: [optional_username]
-```
+## Sign-Up Workflow
 
-### Example Reply
+### Step 1: Input Gathering
+The command first collects the `tournament` name, `autodart-profile-url`, and (optionally) a `test_user_id`.
 
-On successful sign-up, you will receive a confirmation message:
-> You have successfully signed up for the tournament: [tournament_name]
+### Step 2: Autodarts Profile Retrieval
+The bot uses the `autodart-profile-url` to gather details from the user's Autodarts profile. This includes the username and their latest 100-leg average.
 
-## Autocomplete for Tournament Selection
+### Step 3: Database Check and Update
+The bot checks the local SQLite database to see if the user already exists. If not, it adds the user to the database with the collected details, such as their Discord ID, Autodarts username, and average score. If the user is already in the database, it updates their information as needed.
 
-When typing in the `tournament` field, active tournaments from the database will populate as suggestions to choose from. This feature allows users to quickly find and select an open tournament without knowing the exact name.
+### Step 4: Tournament Registration on Challonge
+Once the user’s profile is verified and saved in the local database, the bot registers the user in the specified tournament on Challonge. This step requires a valid Challonge API key and the tournament ID.
 
-## Requirements
+### Step 5: Participant Entry in Database
+The bot updates the `Participants` table in the SQLite database to keep track of the user’s registration in the tournament. It links the user with the tournament ID, allowing the bot to track each user’s participation.
 
-This command uses:
-- **SQLite database**: The `Tournaments` table must contain a `pending` status for each active tournament.
-- **Discord bot permissions**: Ensure the bot has permission to access slash commands and autocomplete interactions.
-
-## Error Handling
-
-If there’s an issue connecting to the database or retrieving the tournament list, the bot may respond with an error message. Ensure the database is correctly configured and accessible.
+### Step 6: Confirmation and Feedback
+After successfully registering the user, the bot sends a confirmation message to the user, including their Autodarts username, tournament name, and 100-leg average. The message ensures the user knows their registration was successful and provides key details for reference.
 
 ---
 
-This documentation is part of the Autodarts Bot Wiki. Refer to other sections for more details on setup and command usage.
-
-------
-
-# User Existence Check and Update in Database
-
-This document explains the logic for checking a user's existence in the `Users` table and updating their information if they are already registered.
-
-## Logic Overview
-
-1. **Check if the User Exists**:  
-   When a user signs up, the bot checks if their `user_id` (Discord ID) is already present in the `Users` table. 
-   - If the user does **not** exist, the bot inserts a new record for the user.
-   - If the user **does** exist, the bot updates their `autodarts_name` to the latest provided value.
-
-2. **Inserting a New User**:
-   - If there is no existing record for the user, the bot inserts the following data into the `Users` table:
-     - `user_id`: Discord user ID.
-     - `discord_tag`: Discord username and tag (e.g., Username#1234).
-     - `autodarts_name`: Provided Autodarts username.
-     - `challonge_id`: NULL initially; updated upon successful integration with Challonge.
-     - `created_at` and `updated_at`: Set to the current timestamp.
-     - `avg`: User's average score.
-
-3. **Updating an Existing User**:
-   - If the user already exists in the `Users` table, only the `autodarts_name` field is updated to ensure the username is current.
-   - The `updated_at` field is set to the current timestamp to record the time of the last update.
-
-## SQL Code Snippet
-
-The following SQL statements demonstrate the insertion and update logic used in the bot:
-
-### Insert New User
-```sql
-INSERT INTO Users (user_id, discord_tag, autodarts_name, challonge_id, created_at, updated_at, avg)
-VALUES (?, ?, ?, NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, ?)
-```
-
-### Update Existing User's Autodarts Name
-```sql
-UPDATE Users 
-SET autodarts_name = ?, updated_at = CURRENT_TIMESTAMP
-WHERE user_id = ?
-```
-
----
-
-This structure ensures that the user's information is up-to-date in the `Users` table, helping maintain accuracy across the bot's functions.
-
+This guide outlines the key stages of the tournament sign-up process within the Autodarts bot. Ensure that environment variables, such as the API key and database file paths, are configured correctly for smooth operation.
